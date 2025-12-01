@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Pokemon from './Composant/Pokemon'
 import List from './Composant/List'
 import SearchBar from './Composant/SearchBar'
 
