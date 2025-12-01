@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import Pokemon from './Composant/Pokemon'
 import List from './Composant/List'
+import SearchBar from './Composant/SearchBar'
 
 
-function App() {
- 
+export default function App() {
+
+ const [searchInput, setSearchInput] = useState("");
 
   return (
     <div>
-      <p>Test</p>
-     <List/>
+      <SearchBar onSearch={setSearchInput} />
+      <List searchInput={searchInput} />
     </div>
   )
 }
 
-export default App

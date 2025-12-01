@@ -1,22 +1,42 @@
 import { useEffect, useState } from "react";
+import Pokemon from "./Pokemon";
 
-export default function List() {
+type PokemonAPI = {
+    id: number;
+    name: string;
+    sprite: string;
+};
 
-    const [allPokemons, setAllPokemons] = useState([]);
+type ListProps = {
+    searchInput: string;
+};
+
+export default function List({ searchInput }: ListProps) {
+
+    const [allPokemons, setAllPokemons] = useState<PokemonAPI[]>([]);
+
 
     useEffect(() => {
         fetch("https://pokebuildapi.fr/api/v1/pokemon/limit/10")
-            .then((response) => response.json())
-            .then((pokemon) => {
-                // on stocke les pokemons dans le state
+            .then((res) => res.json())
+            .then((pokemon: PokemonAPI[]) => {
                 setAllPokemons(pokemon);
             });
     }, []);
 
+    const filtered = allPokemons.filter((pokemonFiltered) =>
+        pokemonFiltered.name.toLowerCase().includes(searchInput.toLowerCase())
+    );
+
     return (
         <div>
-            {allPokemons.map((pokemon) => (
-                <img src={pokemon.sprite} alt={pokemon.name} />
+            {filtered.map((pokemon) => (
+                <Pokemon
+                    key={pokemon.id}
+                    id={pokemon.id}
+                    name={pokemon.name}
+                    image={pokemon.sprite}
+                />
             ))}
         </div>
     );
