@@ -1,11 +1,11 @@
 type PokemonProps = {
     id: number,
     name: string,
-    image: string
+    sprite: string
     onClick?: () => void;
 }
 
-export default function Pokemon({ id, name, image, onClick }: PokemonProps) {
+export default function Pokemon({ id, name, sprite, onClick }: PokemonProps) {
 
     return (
         <div className="card" onClick={onClick}>
@@ -13,7 +13,7 @@ export default function Pokemon({ id, name, image, onClick }: PokemonProps) {
                 <strong>#{id}</strong>
                 <p>{name}</p>
             </div>
-            <img className="sprite" src={image} alt={name} />
+            <img className="sprite" src={sprite} alt={name} />
         </div>
     );
 }
