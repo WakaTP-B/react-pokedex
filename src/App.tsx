@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import List from './Composant/List'
 import SearchBar from './Composant/SearchBar'
-import Detail from './Composant/Detail';
+import Detail from './Composant/Detail'
 import './style.css'
+
 
 export type PokemonAPI = {
   id: number;
@@ -23,8 +24,9 @@ export type PokemonAPI = {
   }[];
 };
 
-export default function App() {
 
+
+export default function App() {
 
   const [allPokemons, setAllPokemons] = useState<PokemonAPI[]>([]);
   const [selectedPokemon, setSelectedPokemon] = useState<PokemonAPI | null>(null);

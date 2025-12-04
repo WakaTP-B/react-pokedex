@@ -45,9 +45,10 @@ export default function Detail({ onSelect, pokemon, allPokemons }: DetailProps) 
             </div>
 
 
-            {/* Évolution */}
+            {/* Évolutions */}
             <div className="evo-container">
 
+                {/* Pré-évo */}
                 {pokemon.apiPreEvolution && pokemon.apiPreEvolution !== "none" && (
                     <div className="pre-evo">
                         <h3>Pré-évolution</h3>
@@ -57,14 +58,15 @@ export default function Detail({ onSelect, pokemon, allPokemons }: DetailProps) 
                             sprite={getSpriteUrl(pokemon.apiPreEvolution.pokedexIdd)}
                             onClick={() => {
                                 if (preEvo) {
-                                    const full = allPokemons.find(p => p.id === preEvo);
-                                    if (full) onSelect(full);
+                                    const fullInfo = allPokemons.find(p => p.id === preEvo);
+                                    if (fullInfo) onSelect(fullInfo);
                                 }
                             }}
                         />
                     </div>
                 )}
 
+                {/* Évo */}
                 {pokemon.apiEvolutions && pokemon.apiEvolutions.length > 0 && (
                     <div className="evo">
                         <h3>Évolution</h3>
@@ -78,8 +80,8 @@ export default function Detail({ onSelect, pokemon, allPokemons }: DetailProps) 
                                     onClick={() => {
                                         if (evolutions) {
 
-                                            const full = allPokemons.find(p => p.id === evo.pokedexId);
-                                            if (full) onSelect(full);
+                                            const fullInfo = allPokemons.find(p => p.id === evo.pokedexId);
+                                            if (fullInfo) onSelect(fullInfo);
                                         }
                                     }}
                                 />
